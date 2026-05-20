@@ -1,0 +1,2219 @@
+<style>
+  :root {
+    --navy: #1A1A2E;
+    --navy-deep: #12121F;
+    --gold: #D4A843;
+    --white: #FFFFFF;
+    --off-white: #FAFAFA;
+    --mid-gray: #8A8A8A;
+    --text-primary: #1A1A2E;
+    --text-secondary: #4A4A4A;
+    --text-light: #6B6B6B;
+    --border-color: #E0E0E0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-primary);
+    background: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: var(--navy-deep);
+    border-bottom: 2px solid var(--gold);
+    padding: 0 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+  }
+  nav .brand {
+    color: var(--gold);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  nav .links {
+    display: flex;
+    gap: 1.75rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav .links::-webkit-scrollbar { display: none; }
+  nav .links a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.63rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  nav .links a:hover { color: var(--white); }
+  nav .links a.active-nav { color: var(--gold); }
+
+  /* ---- HERO ---- */
+  .hero {
+    background: var(--navy);
+    padding: 6.5rem 2rem 3rem;
+    text-align: center;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .hero-eyebrow {
+    color: rgba(255,255,255,0.85);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.75rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: clamp(2.6rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    max-width: 800px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 .gold { color: var(--gold); }
+  .hero .subtitle {
+    color: var(--white);
+    font-size: 1.15rem;
+    font-weight: 400;
+    max-width: 680px;
+    line-height: 1.7;
+    margin-bottom: 0.75rem;
+    text-wrap: balance;
+    text-align: center;
+  }
+  .hero .date-range {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    margin-bottom: 2.25rem;
+  }
+  .section-pills {
+    display: flex;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+  .section-pills a {
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 0.45rem 1rem;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .section-pills a:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .section-pills a.active-pill {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(212,168,67,0.1);
+  }
+  .scroll-hint {
+    position: static;
+    margin-top: 3.25rem;
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.2);
+  }
+  .sun-icon {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 1.35rem;
+    opacity: 0.85;
+  }
+
+  /* ---- CONTENT SECTIONS ---- */
+  .content-area { background: var(--white); }
+  section {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 4.5rem 3rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+  section:last-child { border-bottom: none; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+  .section-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .section-subtitle {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    padding-left: 0;
+    text-wrap: balance;
+  }
+  section p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.85;
+    margin-bottom: 1.25rem;
+    text-wrap: pretty;
+  }
+  section p:last-child { margin-bottom: 0; }
+
+  .sub-label {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    margin-top: 2.5rem;
+  }
+  .sub-label:first-child { margin-top: 0; }
+
+  section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+
+  /* ---- WHY BLOCK (moved to hero) ---- */
+  .why-block {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 4.5rem 3rem 2.5rem;
+  }
+  .why-block p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.85;
+    margin-bottom: 1.25rem;
+    text-wrap: pretty;
+  }
+  .why-block p:last-child { margin-bottom: 0; }
+
+  /* ---- PHASE GATE ---- */
+  .phase-gate {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 3rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .phase-gate-card {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 1.5rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--white);
+  }
+  .phase-gate-card:hover {
+    border-color: var(--gold);
+  }
+  .phase-gate-label {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .phase-gate-card h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.35rem;
+    line-height: 1.4;
+  }
+  .phase-gate-card p {
+    font-size: 1rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin: 0;
+  }
+  .phase-gate-card .gate-arrow {
+    display: inline-block;
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 1rem;
+    margin-top: 0.75rem;
+  }
+
+  /* ---- PAGE TABS ---- */
+  .page-tabs {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 3rem;
+    display: flex;
+    border-bottom: 2px solid var(--border-color);
+    position: sticky;
+    top: 48px;
+    background: var(--white);
+    z-index: 90;
+  }
+  .page-tab {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    background: transparent;
+    border: none;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+  }
+  .page-tab:hover { color: var(--text-primary); }
+  .page-tab.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .tab-panel > section:first-child { padding-top: 1.5rem; }
+
+  /* ---- CALLOUT BOX ---- */
+  .callout {
+    background: var(--off-white);
+    border-left: 3px solid var(--gold);
+    padding: 1.5rem 1.75rem;
+    margin: 1.75rem 0;
+  }
+  .callout ul { list-style: none; padding: 0; }
+  .callout ul li {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.75;
+    padding: 0.4rem 0 0.4rem 1rem;
+    position: relative;
+  }
+  .callout ul li::before {
+    content: '\2022';
+    position: absolute;
+    left: 0;
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  /* ---- TOOL DECISION TABLE ---- */
+  .tool-decision-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0;
+    font-size: 1rem;
+  }
+  .tool-decision-table th {
+    text-align: left;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 0.75rem 1rem;
+    border-bottom: 2px solid var(--border-color);
+  }
+  .tool-decision-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .tool-decision-table tr:last-child td { border-bottom: none; }
+  .tool-decision-footer {
+    font-size: 1rem;
+    color: var(--text-light);
+    line-height: 1.65;
+    padding: 0.75rem 1rem;
+    background: rgba(212,168,67,0.06);
+    border-left: 2px solid var(--gold);
+    border-radius: 0 3px 3px 0;
+    margin-top: 0.75rem;
+  }
+
+  /* ---- CONTEXT STEPS ---- */
+  .step-list { margin: 1.75rem 0 0; display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .step-card {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .step-card:hover { border-color: rgba(212,168,67,0.4); }
+  .step-card.open { border-color: var(--gold); }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.1rem 1.4rem;
+    cursor: pointer;
+    background: var(--white);
+    user-select: none;
+  }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 1.6rem;
+    text-align: center;
+  }
+  .step-title-wrap { flex: 1; min-width: 0; }
+  .step-title {
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+  .step-tagline {
+    font-size: 1rem;
+    color: var(--text-light);
+    line-height: 1.4;
+    margin-top: 0.2rem;
+  }
+  .step-chevron {
+    font-size: 0.65rem;
+    color: var(--text-light);
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .step-card.open .step-chevron { transform: rotate(180deg); }
+
+  .step-body {
+    display: none;
+    border-top: 1px solid var(--border-color);
+    padding: 1.4rem 1.5rem 1.5rem 4.05rem;
+  }
+  .step-card.open .step-body { display: block; }
+
+  .step-body p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+  .step-body ol {
+    list-style: decimal;
+    padding-left: 1.1rem;
+    margin-bottom: 1rem;
+  }
+  .step-body ol li {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    padding: 0.2rem 0;
+  }
+  .step-example-label {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .step-example {
+    background: var(--off-white);
+    border-left: 2px solid var(--border-color);
+    border-radius: 0 4px 4px 0;
+    padding: 0.85rem 1rem;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    font-style: italic;
+  }
+
+  .tool-paths {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1rem 0 0;
+  }
+  .tool-path {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 0;
+    padding: 0 0 1rem;
+  }
+  .tool-path:last-child { border-bottom: none; padding-bottom: 0; }
+  .tool-path-title {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+  }
+  .tool-path-text {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .resource-note {
+    background: transparent;
+    border: none;
+    border-left: 3px solid var(--gold);
+    border-radius: 0;
+    padding: 0 0 0 1rem;
+    margin-top: 1rem;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+  .resource-note a {
+    color: var(--text-primary);
+    font-weight: 600;
+    text-decoration-color: rgba(212,168,67,0.65);
+    text-underline-offset: 3px;
+  }
+
+  /* ---- CONTEXT STARTERS ---- */
+  .starter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.85rem;
+    margin: 1.75rem 0;
+  }
+  .starter-card {
+    background: var(--off-white);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 1.35rem 1.35rem 1.45rem;
+  }
+  .starter-card h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    margin-bottom: 0.5rem;
+  }
+  .starter-card p {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 0;
+  }
+  .setup-panel {
+    background: var(--navy);
+    border-radius: 6px;
+    padding: 1.6rem;
+    margin: 1.75rem 0;
+  }
+  .setup-panel h3 {
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.18rem;
+    margin-bottom: 0.75rem;
+  }
+  .setup-panel p {
+    color: rgba(255,255,255,0.62);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+  .setup-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+  .setup-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 1rem;
+  }
+  .setup-card-title {
+    color: var(--gold);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.55rem;
+  }
+  .setup-card ol {
+    padding-left: 1.1rem;
+    margin: 0;
+  }
+  .setup-card li {
+    color: rgba(255,255,255,0.72);
+    font-size: 1rem;
+    line-height: 1.7;
+    padding: 0.12rem 0;
+  }
+
+  /* ---- PAINPOINT QUESTIONS ---- */
+  .spec-questions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.75rem;
+    margin: 1.75rem 0;
+  }
+  .spec-q {
+    background: var(--off-white);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+  .spec-q-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .spec-q-text {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-weight: 500;
+  }
+
+  /* ---- LEADERSHIP EXAMPLES ---- */
+  .leader-examples { display: flex; flex-direction: column; gap: 1.25rem; margin: 1.75rem 0; }
+
+  .leader-card {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .leader-card::before { display: none; }
+  .leader-card-label {
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .leader-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--text-primary);
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    line-height: 1.3;
+  }
+  .leader-card-meta {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-bottom: 1.1rem;
+  }
+  .leader-card p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 0.85rem;
+  }
+  .leader-card p:last-child { margin-bottom: 0; }
+  .leader-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    counter-reset: lstep;
+  }
+  .leader-steps li {
+    counter-increment: lstep;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--border-color);
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+  .leader-steps li:first-child { border-top: none; }
+  .leader-steps li::before {
+    content: counter(lstep);
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold);
+    flex-shrink: 0;
+    width: 1.2rem;
+    padding-top: 0.05rem;
+  }
+
+  /* ---- APPLY RHYTHM ---- */
+  .rhythm-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 0.75rem;
+    margin: 1.75rem 0;
+  }
+  .rhythm-step {
+    background: var(--off-white);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 1.25rem 1.1rem;
+    text-align: center;
+  }
+  .rhythm-step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .rhythm-step-title {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+  }
+  .rhythm-step-desc {
+    font-size: 1rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  /* ---- PROMPT BLOCKS ---- */
+  .prompt-block {
+    background: var(--navy);
+    border-radius: 6px;
+    padding: 1.15rem 1.5rem;
+    margin: 0.85rem 0;
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.7;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .prompt-block:hover { background: var(--navy-deep); }
+  .prompt-block .copy-hint {
+    position: absolute;
+    top: 0.75rem;
+    right: 1rem;
+    font-size: 0.55rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .prompt-block:hover .copy-hint { opacity: 1; }
+
+  /* ---- TASK ROUTER ---- */
+  .task-router {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 1.5rem;
+  }
+  .task-btn {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    background: var(--off-white);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 0.4rem 1rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .task-btn:hover { border-color: var(--navy); color: var(--text-primary); }
+  .task-btn.active {
+    background: var(--navy);
+    color: var(--gold);
+    border-color: var(--navy);
+  }
+  .task-btn[data-filter="all"].active {
+    background: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+  }
+
+  /* ---- HACK GRID + CARDS ---- */
+  .hack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 0.85rem;
+    margin: 0 0 1.75rem;
+  }
+  .hack-card {
+    background: var(--off-white);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.2s, opacity 0.2s;
+  }
+  .hack-card:hover { border-color: rgba(212,168,67,0.5); }
+  .hack-card.open {
+    border-color: var(--gold);
+    grid-column: 1 / -1;
+  }
+  .hack-card.filtered-out {
+    opacity: 0.22;
+    pointer-events: none;
+  }
+  .hack-card.highlighted { border-color: var(--gold); }
+
+  .hack-header {
+    padding: 1.2rem 1.4rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+  }
+  .hack-header-left { flex: 1; min-width: 0; }
+  .hack-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin-bottom: 0.4rem;
+  }
+  .hack-desc {
+    font-size: 1rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  .hack-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.6rem;
+  }
+  .hack-tag {
+    font-size: 0.53rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    background: rgba(0,0,0,0.05);
+    border-radius: 3px;
+    padding: 0.18rem 0.45rem;
+  }
+  .hack-expand-hint {
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    flex-shrink: 0;
+    padding-top: 0.2rem;
+    transition: color 0.15s;
+  }
+  .hack-card:hover .hack-expand-hint { color: var(--gold); }
+  .hack-card.open .hack-expand-hint { color: var(--gold); }
+
+  .hack-body {
+    display: none;
+    border-top: 1px solid var(--border-color);
+    padding: 1.25rem 1.5rem 1.5rem;
+  }
+  .hack-card.open .hack-body { display: block; }
+
+  /* ---- DEPTH TABS ---- */
+  .depth-tabs-hint {
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    font-style: italic;
+  }
+  .depth-tabs {
+    display: flex;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+  }
+  .depth-tab {
+    flex: 1;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--border-color);
+    padding: 0.6rem 0.5rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .depth-tab:last-child { border-right: none; }
+  .depth-tab:hover { background: rgba(0,0,0,0.03); color: var(--text-primary); }
+  .depth-tab.active { background: var(--navy); color: var(--gold); }
+
+  .depth-content { display: none; }
+  .depth-content.active { display: block; }
+
+  .depth-what {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    margin-bottom: 1rem;
+  }
+  .depth-prompt-label {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .depth-prompt {
+    background: var(--navy);
+    border-radius: 4px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.7;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.15s;
+    margin-bottom: 0.75rem;
+  }
+  .depth-prompt:hover { background: var(--navy-deep); }
+  .depth-prompt .copy-hint {
+    position: absolute;
+    top: 0.55rem;
+    right: 0.8rem;
+    font-size: 0.5rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .depth-prompt:hover .copy-hint { opacity: 1; }
+
+  .tool-note {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    line-height: 1.65;
+    padding: 0.55rem 0.85rem;
+    background: rgba(212,168,67,0.06);
+    border-left: 2px solid var(--gold);
+    border-radius: 0 3px 3px 0;
+    margin-bottom: 0.6rem;
+  }
+  .tool-note strong { color: var(--text-secondary); font-weight: 600; }
+
+  .quality-check {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    line-height: 1.65;
+    padding: 0.55rem 0.85rem;
+    background: rgba(0,0,0,0.03);
+    border-left: 2px solid var(--border-color);
+    border-radius: 0 3px 3px 0;
+  }
+  .quality-check strong { color: var(--text-secondary); font-weight: 600; }
+
+  /* ---- RECEIPT FORM ---- */
+  .receipt-form label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin: 1.5rem 0 0.4rem;
+  }
+  .receipt-form label:first-child { margin-top: 0; }
+  .receipt-form label .hint {
+    font-weight: 400;
+    color: var(--text-light);
+    text-transform: none;
+    letter-spacing: normal;
+    font-size: 0.78rem;
+    margin-left: 0.4rem;
+  }
+  .receipt-form label .required {
+    color: #c0392b;
+    font-weight: 700;
+    margin-left: 0.25rem;
+  }
+  .receipt-form input[type="text"],
+  .receipt-form textarea {
+    width: 100%;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 0.65rem 0.85rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    color: var(--text-primary);
+    background: var(--white);
+    line-height: 1.6;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .receipt-form input[type="text"]:focus,
+  .receipt-form textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212,168,67,0.15);
+  }
+  .receipt-form textarea { min-height: 80px; resize: vertical; }
+  .receipt-form .field-row { display: flex; gap: 1rem; }
+  .receipt-form .field-row > div { flex: 1; }
+  .receipt-btn-row {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin: 1.75rem 0;
+  }
+  .receipt-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.65rem 1.25rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: none;
+  }
+  .receipt-btn.primary { background: var(--navy); color: var(--gold); }
+  .receipt-btn.primary:hover { background: var(--navy-deep); }
+  .receipt-btn.secondary {
+    background: transparent;
+    color: var(--text-light);
+    border: 1px solid var(--border-color);
+  }
+  .receipt-btn.secondary:hover { border-color: var(--navy); color: var(--text-primary); }
+
+  /* Modal overlay */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(26,26,46,0.7);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+  }
+  .modal-overlay.visible { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 12px;
+    max-width: 520px;
+    width: 90%;
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    text-align: left;
+  }
+  .modal-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--navy);
+    margin: 0 0 0.75rem;
+  }
+  .modal-box p {
+    font-size: 1rem;
+    color: var(--text-primary);
+    line-height: 1.6;
+    margin: 0 0 1rem;
+  }
+  .modal-box .modal-steps {
+    background: var(--bg-subtle);
+    border-radius: 8px;
+    padding: 1.2rem 1.4rem;
+    margin: 1rem 0 1.5rem;
+  }
+  .modal-box .modal-steps p {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+  }
+  .modal-box .modal-steps p:last-child { margin-bottom: 0; }
+  .modal-box .modal-steps strong { color: var(--navy); }
+  .modal-close {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold);
+    border: none;
+    padding: 0.7rem 1.8rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+  }
+  .modal-close:hover { background: var(--navy-deep); }
+
+  .receipt-output {
+    background: var(--navy);
+    border-radius: 6px;
+    padding: 1.5rem 1.6rem;
+    position: relative;
+    display: none;
+  }
+  .receipt-output.visible { display: block; }
+  .receipt-output pre {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.85;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .receipt-output .copy-hint {
+    position: absolute;
+    top: 0.75rem;
+    right: 1rem;
+    font-size: 0.53rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  /* ---- CTA / CHANNEL ---- */
+  .cta-box {
+    background: var(--navy);
+    border-radius: 6px;
+    padding: 2.5rem;
+    text-align: center;
+  }
+  .cta-box h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .cta-box p {
+    color: rgba(255,255,255,0.55);
+    font-size: 0.88rem;
+    line-height: 1.75;
+    text-wrap: balance;
+  }
+  .cta-box .channel-tag {
+    display: inline-block;
+    background: rgba(212,168,67,0.12);
+    color: var(--gold);
+    padding: 0.4rem 1rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin-top: 1.25rem;
+  }
+
+  /* ---- MAIN PAGE CARDS ---- */
+  .main-card {
+    background: var(--off-white);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1rem;
+  }
+  .main-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+  .main-card p {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    line-height: 1.7;
+    margin: 0;
+  }
+  .main-card .card-link {
+    display: inline-block;
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 0.78rem;
+    margin-top: 0.75rem;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .main-card .card-link:hover { text-decoration: underline; }
+
+  .phase-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0.75rem 1.75rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    margin-top: 1rem;
+    transition: background 0.15s;
+  }
+  .phase-btn:hover { background: #c49a3a; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--navy-deep);
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+  footer p {
+    font-size: 0.6rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 2.5rem 0;
+  }
+
+  /* ---- SCROLL ANIMATIONS ---- */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 640px) {
+    nav { padding: 0 1.25rem; justify-content: center; }
+    nav .links { display: none; }
+    .hero { padding: 6rem 1.5rem 3rem; min-height: 620px; }
+    section { padding: 3rem 1.5rem; }
+    .section-header { flex-direction: column; gap: 0.25rem; }
+    .section-subtitle { padding-left: 0; }
+    .hack-grid { grid-template-columns: 1fr; }
+    .hack-card.open { grid-column: auto; }
+    .spec-questions { grid-template-columns: 1fr; }
+    .rhythm-steps { grid-template-columns: repeat(2, 1fr); }
+    .section-pills { gap: 0.5rem; }
+    .depth-tab { font-size: 0.55rem; padding: 0.5rem 0.3rem; }
+    .receipt-form .field-row { flex-direction: column; }
+    .step-body { padding-left: 1.5rem; }
+    .why-block { padding: 3rem 1.5rem 1.5rem; }
+    .phase-gate { padding: 0 1.5rem 1.5rem; grid-template-columns: 1fr; }
+    .page-tabs { padding: 0 1rem; overflow-x: auto; }
+    .page-tab { padding: 0.85rem 1rem; font-size: 0.62rem; }
+    .tool-paths,
+    .setup-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="brand">FridAI &middot; Ad Age</div>
+  <div class="links">
+    <a onclick="showTab('main')" class="active-nav">Home</a>
+    <a onclick="showTab('phase1')">Phase 1</a>
+    <a onclick="showTab('phase2')">Phase 2</a>
+    <a onclick="showTab('share')">Share a hack</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <svg class="sun-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="24" cy="24" r="10" fill="#D4A843" opacity="0.9"/>
+    <g stroke="#D4A843" stroke-width="2" stroke-linecap="round" opacity="0.45">
+      <line x1="24" y1="2" x2="24" y2="8"/>
+      <line x1="24" y1="40" x2="24" y2="46"/>
+      <line x1="2" y1="24" x2="8" y2="24"/>
+      <line x1="40" y1="24" x2="46" y2="24"/>
+      <line x1="8.4" y1="8.4" x2="12.6" y2="12.6"/>
+      <line x1="35.4" y1="35.4" x2="39.6" y2="39.6"/>
+      <line x1="8.4" y1="39.6" x2="12.6" y2="35.4"/>
+      <line x1="35.4" y1="12.6" x2="39.6" y2="8.4"/>
+    </g>
+  </svg>
+
+  <div class="hero-eyebrow">Ad Age Newsroom &middot; Summer 2026</div>
+  <h1>Summer <span class="gold">FridAI</span> Challenge</h1>
+  <p class="subtitle">A guide for making AI tools work better for you and a way to share what you learn with each other.</p>
+  <div class="date-range">May 22 &ndash; August 28, 2026</div>
+</div>
+
+<!-- CONTENT -->
+<div class="content-area">
+
+  <!-- ============================================ -->
+  <!-- TAB BAR -->
+  <!-- ============================================ -->
+  <div class="page-tabs" id="page-tabs">
+    <button class="page-tab active" data-tab="main" onclick="showTab('main')">Home</button>
+    <button class="page-tab" data-tab="phase1" onclick="showTab('phase1')">Phase 1</button>
+    <button class="page-tab" data-tab="phase2" onclick="showTab('phase2')">Phase 2</button>
+    <button class="page-tab" data-tab="share" onclick="showTab('share')">Share a hack</button>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- TAB: MAIN -->
+  <!-- ============================================ -->
+  <div class="tab-panel active" id="tab-main">
+
+    <!-- WHY WE'RE DOING THIS -->
+    <section style="padding-bottom: 2rem;">
+      <div class="fade-up">
+        <h2 style="margin-bottom: 1.25rem;">Why we're doing this</h2>
+        <p>AI is becoming part of everyday work for many of us, whether we use it often or are still figuring out where it fits. The goal is not to use AI just because everyone else is talking about it. It is to help make these tools more useful, more reliable and easier to apply to the work you already do, while opening up new opportunities along the way.</p>
+        <p>This initiative is designed to support that. We'll focus on simple ways to improve your AI hygiene, from giving tools better context to shaping outputs so they are more useful and easier to trust. We'll also look at how AI can help solve real workflow challenges and give you back time where it counts.</p>
+        <p>This page outlines the two phases of the challenge, as well as a quick guide to what tools you should be using.</p>
+      </div>
+    </section>
+
+    <!-- PHASE 1 -->
+    <section style="padding-top: 2rem; padding-bottom: 2rem;">
+      <div class="fade-up">
+        <div class="phase-gate-label">Phase 1 &middot; Now &rarr; June 5</div>
+        <h2 style="margin-bottom: 0.75rem;">Build your AI persona</h2>
+        <p>The more context your AI tool has about you, your role and how you work, the more useful it becomes. Phase 1 is about building that foundation: take a short quiz that generates a context file you can drop straight into Claude or ChatGPT. It takes about 30 minutes. You will recoup that time quickly once your tool has real context on you and stops giving generic answers.</p>
+        <p>If you've never used an AI tool before, this is where to start. If you already use one, this will make it sharper. Be honest with it. The more specific you are, the better the output.</p>
+        <button class="phase-btn" onclick="showTab('phase1')">Start Phase 1 &rarr;</button>
+      </div>
+    </section>
+
+    <!-- PHASE 2 -->
+    <section style="padding-top: 2rem; padding-bottom: 2rem;">
+      <div class="fade-up">
+        <div class="phase-gate-label">Phase 2 &middot; June &rarr; August</div>
+        <h2 style="margin-bottom: 0.75rem;">Troubleshoot a real challenge</h2>
+        <p>Once your persona is built, use AI to work through something you're already dealing with: scheduling, deadlines, research, proofing, anything that costs you time or causes friction. You'll define the problem, feed it to AI and see what comes back.</p>
+        <button class="phase-btn" onclick="showTab('phase2')">Start Phase 2 &rarr;</button>
+      </div>
+    </section>
+
+    <!-- WHICH AI TOOL -->
+    <section style="padding-top: 2rem; padding-bottom: 2rem;">
+      <div class="fade-up">
+        <h2 style="margin-bottom: 0.75rem;">Which AI tool should I use?</h2>
+        <table class="tool-decision-table">
+          <thead>
+            <tr>
+              <th>Situation</th>
+              <th>What to do</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Already using ChatGPT (paid)</td>
+              <td>Keep using it</td>
+            </tr>
+            <tr>
+              <td>Already using Claude</td>
+              <td>Keep using it</td>
+            </tr>
+            <tr>
+              <td>Sharing a ChatGPT account with others?</td>
+              <td>For this exercise, create an individual account on Claude and import your persona there</td>
+            </tr>
+            <tr>
+              <td>Using ChatGPT free, hitting limits</td>
+              <td>Move to Claude. Sign up at <a href="https://claude.ai" target="_blank" rel="noopener" style="color:var(--text-primary);font-weight:600;">claude.ai</a> with your Ad Age email</td>
+            </tr>
+            <tr>
+              <td>Starting from scratch</td>
+              <td>Start with Claude</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLACK CTA -->
+    <section style="border-bottom: none; padding-top: 2rem;">
+      <div class="fade-up">
+        <div class="cta-box">
+          <h3>Drop it in aa-ai-hacks</h3>
+          <p>Post what worked, what did not and how much time it saved. Your workflow becomes the whole team's workflow.</p>
+          <div class="channel-tag">aa-ai-hacks</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============================================ -->
+  <!-- TAB: PHASE 1 &mdash; Build your persona -->
+  <!-- ============================================ -->
+  <div class="tab-panel" id="tab-phase1">
+
+    <section id="context">
+      <div class="fade-up">
+        <div class="section-header">
+          <div class="section-number">01</div>
+          <h2>Build Your AI Persona</h2>
+        </div>
+        <div class="section-subtitle">The more context AI has on you and what you do, the more it can help you complete tasks, save time and open more possibilities for the way you work. The context file you build here is portable: you can use it in any AI tool, and you can update it every couple of months to keep your AI up to date as your role evolves. This takes about 30 minutes, and the most important thing is to be honest and specific. The better your input, the better your AI becomes at helping you.</div>
+
+        <!-- CONTEXT PORTFOLIO QUIZ (PRIMARY) -->
+        <div class="sub-label">Step 1: Take the Context Portfolio quiz</div>
+        <div class="resource-note" style="margin-top:0;"><strong>Context Portfolio</strong> is a tool built by <strong>AI Daily Brief</strong>, one of the most trusted AI newsletters in the industry. It's a secure, short quiz that interviews you about your role, your workflows and your preferences, then generates a context file you can drop straight into Claude or ChatGPT. Your answers are not stored or shared. The more honest and specific you are, the better your output will be. <a href="https://www.contextportfolio.ai/" target="_blank" rel="noopener">Take the quiz at contextportfolio.ai &rarr;</a></div>
+
+        <!-- FALLBACK INTERVIEW PROMPT -->
+        <div class="sub-label">Or do it manually</div>
+        <p>If you'd rather build your context file yourself, use the prompt below. Paste it into your AI tool and let it interview you.</p>
+        <div class="step-example-label">Copy/paste prompt</div>
+        <div class="prompt-block" onclick="copyPrompt(this)">
+          <span class="copy-hint">Click to copy</span>
+          <span class="prompt-text">"Help me build a context file I can save in ChatGPT or Claude. Interview me one question at a time about my job, my audience or internal customers, my beat or desk, my recurring tasks, the systems I use, the deadlines I manage, what good work looks like and what I never want you to assume. When you have enough, turn my answers into a concise context file I can reuse."</span>
+        </div>
+
+        <!-- WHERE TO PUT THE OUTPUT -->
+        <div class="sub-label">Where to put the output</div>
+        <div class="tool-paths">
+          <div class="tool-path">
+            <div class="tool-path-title">ChatGPT</div>
+            <div class="tool-path-text">Put broad, account-wide details in Settings &rarr; Personalization &rarr; Custom Instructions. For newsroom work, create a Project named "Ad Age FridAI skills" and add job-specific instructions, files or supported sources there.</div>
+          </div>
+          <div class="tool-path">
+            <div class="tool-path-title">Claude</div>
+            <div class="tool-path-text">Put broad preferences in Settings &rarr; Profile. For newsroom work, create a Project, click Set project instructions, and add the context file to Project knowledge.</div>
+          </div>
+        </div>
+
+        <!-- DATA PRIVACY -->
+        <div class="sub-label">Keep your data out of AI training</div>
+        <p>By default, some AI tools may use your conversations to train their models. Both ChatGPT and Claude let you turn this off. Do it before you start pasting anything work-related.</p>
+        <div class="tool-paths">
+          <div class="tool-path">
+            <div class="tool-path-title">ChatGPT</div>
+            <div class="tool-path-text">Go to Settings &rarr; Data controls &rarr; toggle off "Improve the model for everyone." Conversations in Projects are not used for training regardless of this setting.</div>
+          </div>
+          <div class="tool-path">
+            <div class="tool-path-title">Claude</div>
+            <div class="tool-path-text">Claude uses free, Pro and Max conversations for training by default. To turn this off, go to Settings &rarr; Privacy &rarr; and switch "Help improve Claude" to off. This applies to new conversations going forward.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============================================ -->
+  <!-- TAB: PHASE 2 &mdash; Troubleshoot a challenge -->
+  <!-- ============================================ -->
+  <div class="tab-panel" id="tab-phase2">
+
+    <section id="painpoints">
+      <div class="fade-up">
+        <div class="section-header">
+          <div class="section-number">02</div>
+          <h2>Troubleshoot a Real Challenge</h2>
+        </div>
+        <div class="section-subtitle">Now that your AI tool knows who you are, put it to work on something real. Pick a problem you deal with regularly: a task that takes too long, a process that's more manual than it should be, a bottleneck you've learned to live with. Describe it to AI and see what it comes back with. The goal is to find the spots where AI can take busywork off your plate every week.</div>
+
+        <!-- PROMPT FIRST -->
+        <div class="sub-label" style="margin-top:0;">Start here: describe your problem to AI</div>
+        <p>Copy the prompt below, paste it into your AI tool and replace the last line with a description of your problem. AI will ask follow-up questions and then suggest a practical workflow.</p>
+        <div class="prompt-block" onclick="copyPrompt(this)">
+          <span class="copy-hint">Click to copy</span>
+          <span class="prompt-text">You are helping me turn a work painpoint into a practical AI workflow. First, read my problem and press me on anything unclear: what triggers it, how often it happens, what inputs are involved, what decisions I make, what output I need and what quality standards matter. Then produce a practical plan using these six sections: (1) What's the problem? (2) How much time does it currently take? (3) What should I ask AI to do? (4) What could AI suggest, draft, organize or automate? (5) Estimated time saved each week. (6) What still needs human judgment? Give me 2-3 solution options, starting with the simplest version I could try this week. My problem: [PASTE YOUR DESCRIPTION]</span>
+        </div>
+
+        <!-- LEADER EXAMPLE -->
+        <div class="sub-label">How leadership is using this</div>
+        <div class="leader-examples">
+
+          <div class="leader-card">
+            <div class="leader-card-label">Editor-in-Chief's problem</div>
+            <h3>The Friday Pre-Clear</h3>
+            <div class="leader-card-meta">Submitted by Jeanine Poggi, Editor-in-Chief</div>
+            <p>By Friday morning, email, messages and calendar have accumulated a week's worth of things needing attention. Sorting through them takes the whole morning. Goal: stop working at 1pm on Fridays.</p>
+            <p>What AI suggested: Connect AI to email, messages and calendar so it reads everything automatically. By Thursday evening it triages the week, what needs Friday attention, what can wait, and drafts routine responses already queued.</p>
+            <ul class="leader-steps">
+              <li>Connect AI to email, messages and calendar. It reads everything, you touch nothing.</li>
+              <li>Ask it Thursday evening to sort "needs me Friday" vs "can wait till Monday."</li>
+              <li>Routine emails auto-drafted and queued. Review and send in minutes.</li>
+              <li>Ask it to write Monday's editorial brief from the week's data. Done before noon.</li>
+              <li>Close the laptop. Out by 1pm.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- STARTER TASKS -->
+    <section id="starter-tasks">
+      <div class="fade-up">
+        <div class="section-header" style="margin-bottom: 0.5rem;">
+          <div class="section-number">03</div>
+          <h2>Need Help Getting Started?</h2>
+        </div>
+        <div class="section-subtitle">Here are tasks you can have AI start right away. Begin with the simplest version, then make the workflow more useful once you trust the output.</div>
+
+        <div class="sub-label">Filter by task</div>
+        <div class="task-router">
+          <button class="task-btn active" data-filter="all">All tasks</button>
+          <button class="task-btn" data-filter="summarize">Summarize</button>
+          <button class="task-btn" data-filter="edit">Edit</button>
+          <button class="task-btn" data-filter="ideate">Ideate</button>
+          <button class="task-btn" data-filter="prepare">Prepare</button>
+          <button class="task-btn" data-filter="organize">Organize</button>
+          <button class="task-btn" data-filter="repurpose">Repurpose</button>
+          <button class="task-btn" data-filter="analyze">Analyze</button>
+          <button class="task-btn" data-filter="clean-up">Clean up</button>
+        </div>
+
+        <div class="hack-grid">
+
+          <!-- HACK 1: INBOX ZERO -->
+          <div class="hack-card" data-tags="organize,clean-up">
+            <div class="hack-header" onclick="toggleCard(this.closest('.hack-card'))">
+              <div class="hack-header-left">
+                <div class="hack-name">The Inbox Zero Machine</div>
+                <div class="hack-desc">AI drafts replies to routine emails, flags what needs your actual attention, and summarizes long threads.</div>
+                <div class="hack-tags">
+                  <span class="hack-tag">Organize</span>
+                  <span class="hack-tag">Clean up</span>
+                </div>
+              </div>
+              <div class="hack-expand-hint">Expand</div>
+            </div>
+            <div class="hack-body">
+              <div class="depth-tabs-hint">Toggle between levels:</div>
+              <div class="depth-tabs">
+                <button class="depth-tab active" data-level="simple" onclick="switchTab(this)">Start Simple</button>
+                <button class="depth-tab" data-level="useful" onclick="switchTab(this)">Make It Useful</button>
+                <button class="depth-tab" data-level="push" onclick="switchTab(this)">Push It Further</button>
+              </div>
+              <div class="depth-content active" data-level="simple">
+                <div class="depth-what">Pick one type of email you get constantly &mdash; PR pitches, meeting requests, status updates. Ask AI to write a reply template. Copy it. You just saved yourself a minute every time that email arrives.</div>
+                <div class="depth-prompt-label">Try this prompt</div>
+                <div class="depth-prompt" onclick="copyDepthPrompt(this)">
+                  <span class="copy-hint">Click to copy</span>
+                  <span class="prompt-text">I keep getting emails like this: [paste example]. Write me a reply template that's professional but brief &mdash; something I can copy, tweak slightly, and send.</span>
+                </div>
+                <div class="tool-note"><strong>Any tool works:</strong> Just paste the email text.</div>
+                <div class="quality-check"><strong>Check:</strong> Does it sound like you? If it's too formal or too stiff, say: "Make it less formal."</div>
+              </div>
+              <div class="depth-content" data-level="useful">
+                <div class="depth-what">Batch-draft all this week's pending replies in one session. Build a small library of templates for the 5 types of emails you send most often.</div>
+                <div class="depth-prompt-label">Try this prompt</div>
+                <div class="depth-prompt" onclick="copyDepthPrompt(this)">
+                  <span class="copy-hint">Click to copy</span>
+                  <span class="prompt-text">Here are 3 emails I need to reply to this week. For each, write a draft response. I'll add anything specific after. [Paste the emails, separated by a line break]</span>
+                </div>
+                <div class="quality-check"><strong>Check:</strong> Read each draft out loud &mdash; does it sound like a bot wrote it, or like you?</div>
+              </div>
+              <div class="depth-content" data-level="push">
+                <div class="depth-what">Give AI context about your role and your usual priorities, then have it triage your inbox: urgent / reply this week / FYI only / can ignore.</div>
+                <div class="depth-prompt-label">Try this prompt</div>
+                <div class="depth-prompt" onclick="copyDepthPrompt(this)">
+                  <span class="copy-hint">Click to copy</span>
+                  <span class="prompt-text">I'm [role] at [publication]. Here's my inbox from today &mdash; subject lines and first sentences: [paste them]. Sort into: reply today, reply this week, FYI only, can ignore. Flag anything that actually needs my attention.</span>
+                </div>
+                <div class="tool-note"><strong>Free tier works:</strong> You don't need to paste full email bodies &mdash; subject line + first sentence is enough for good triage.</div>
+                <div class="quality-check"><strong>Check:</strong> Did it correctly catch the time-sensitive ones? If it missed something, tell it what you actually prioritize and ask it to redo the sort.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- HACK 2: MEETING RECAPPER -->
+          <div class="hack-card" data-tags="summarize,organize">
+            <div class="hack-header" onclick="toggleCard(this.closest('.hack-card'))">
+              <div class="hack-header-left">
+                <div class="hack-name">The Meeting Recapper</div>
+                <div class="hack-desc">Feed in meeting notes or a transcript. Get a clean summary with action items, owners, and deadlines pulled out.</div>
+                <div class="hack-tags">
+                  <span class="hack-tag">Summarize</span>
+                  <span class="hack-tag">Organize</span>
+                </div>
+              </div>
+              <div class="hack-expand-hint">Expand</div>
+            </div>
+            <div class="hack-body">
+              <div class="depth-tabs-hint">Toggle between levels:</div>
+              <div class="depth-tabs">
+                <button class="depth-tab active" data-level="simple" onclick="switchTab(this)">Start Simple</button>
+                <button class="depth-tab" data-level="useful" onclick="switchTab(this)">Make It Useful</button>
+                <button class="depth-tab" data-level="push" onclick="switchTab(this)">Push It Further</button>
+              </div>
+              <div class="depth-content active" data-level="simple">
+                <div class="depth-what">After your next meeting, paste in your rough notes. Ask AI to turn them into a clean summary with action items. Takes about 30 seconds.</div>
+                <div class="depth-prompt-label">Try this prompt</div>
+                <div class="depth-prompt" onclick="copyDepthPrompt(this)">
+                  <span class="copy-hint">Click to copy</span>
+                  <span class="prompt-text">Here are my notes from a meeting: [paste notes]. Write a clean summary: a 2-sentence overview, action items (with owner and deadline if mentioned), and any open questions.</span>
+                </div>
+                <div class="quality-check"><strong>Check:</strong> Are the action items real? Did it miss any? Did it invent anything that wasn't in your notes?</div>
+              </div>
+              <div class="depth-content" data-level="useful">
+                <div class="depth-what">Use last week's meeting summary as the foundation for this week's follow-up. Ask AI to flag what was supposed to happen and hasn't yet.</div>
+                <div class="depth-prompt-label">Try this prompt</div>
+                <div class="depth-prompt" onclick="copyDepthPrompt(this)">
+                  <span class="copy-hint">Click to copy</span>
+                  <span class="prompt-text">Here's the summary from last week's meeting: [paste]. We're meeting again [day]. Write a "where we left off" briefing I can share with the group. Flag anything that was due by now.</span>
+                </div>
+                <div class="tool-note"><strong>Easy win:</strong> Copy the output directly into your calendar invite or pre-meeting email.</div>
+                <div class="quality-check"><strong>Check:</strong> Is anything still open that didn't make it into the summary? Add it manually if so.</div>
+              </div>
+              <div class="depth-content" data-level="push">
+                <div class="depth-what">Feed in a full transcript and get a structured breakdown: what was decided vs. discussed, action items with owners, and anything promised with no clear owner.</div>
+                <div class="depth-prompt-label">Try this prompt</div>
+                <div class="depth-prompt" onclick="copyDepthPrompt(this)">
+                  <span class="copy-hint">Click to copy</span>
+                  <span class="prompt-text">Here's a meeting transcript: [paste]. Give me: (1) what was decided vs. what was only discussed, (2) action items with owners and deadlines, (3) anything unresolved, (4) anything promised but with no clear owner.</span>
+                </div>
+                <div class="tool-note"><strong>Pro tip: Use Fathom.</strong> Fathom is a free AI note-taker that records and transcribes your meetings automatically. After a meeting, connect Fathom to Claude using the Fathom connector (in Claude, go to Integrations and search for Fathom). Once connected, you can ask Claude questions about any meeting or interview you've had and it will pull from the transcript directly. No more copy-pasting.</div>
+                <div class="quality-check"><strong>Check:</strong> Did it correctly separate decisions from open items? Are the owners right? Owners are easy for AI to get wrong.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- HACK 3: STORY PIPELINE -->
+          <div class="hack-card" data-tags="ideate,prepare,analyze">
+            <div class="hack-header" onclick="toggleCard(this.closest('.hack-card'))">
+              <div class="hack-header-left">
+                <div class="hack-name">The Story Pipeline</div>
+                <div class="hack-desc">Good reporting generates more than one story. Feed AI your notes, transcripts and the user needs framework &mdash; it'll map out follow-up angles before the research goes cold.</div>
+                <div class="hack-tags">
+                  <span class="hack-tag">Ideate</span>
+                  <span class="hack-tag">Prepare</span>
+                  <span class="hack-tag">Analyze</span>
+                </div>
+              </div>
+              <div class="hack-expand-hint">Expand</div>
+            </div>
+            <div class="hack-body">
+              <div class="depth-tabs-hint">Toggle between levels:</div>
+              <div class="depth-tabs">
+                <button class="depth-tab active" data-level="simple" onclick="switchTab(this)">Start Simple</button>
+                <button class="depth-tab" data-level="useful" onclick="switchTab(this)">Make It Useful</button>
+                <button class="depth-tab" data-level="push" onclick="switchTab(this)">Push It Further</button>
+              </div>
+              <div class="depth-content active" data-level="simple">
+                <div class="depth-what">After a story publishes, paste your notes or transcript alongside the user needs framework. Ask AI what other needs your existing material could support.</div>
+                <div class="depth-prompt-label">Try this prompt</div>
+                <div class="depth-prompt" onclick="copyDepthPrompt(this)">
+                  <span class="copy-hint">Click to copy</span>
+                  <span class="prompt-text">Here are the user needs definitions: [paste framework]. Here are my notes and transcript from a story I just published: [paste]. What follow-up stories could this material support? Identify the user need each one serves and the angle in one sentence.</span>
+                </div>
+                <div class="quality-check"><strong>Check:</strong> Are the follow-ups actually grounded in your material &mdash; or is AI just riffing on the topic? If it's speculating, ask: "Show me where in my notes this comes from."</div>
+              </div>
+              <div class="depth-content" data-level="useful">
+                <div class="depth-what">Tell AI what need the original story served. Ask it to find angles that serve different needs &mdash; so you're building out coverage, not repeating yourself.</div>
+                <div class="depth-prompt-label">Try this prompt</div>
+                <div class="depth-prompt" onclick="copyDepthPrompt(this)">
+                  <span class="copy-hint">Click to copy</span>
+                  <span class="prompt-text">Here are the user needs definitions: [paste framework]. My original story was [Update Me / Give Me Perspective / etc.]. Here's my reporting: [paste]. What follow-up angles serve different user needs? Give me one angle per need where the material actually supports it.</span>
+                </div>
+                <div class="quality-check"><strong>Check:</strong> Does each angle feel meaningfully different from the original &mdash; or just a reframe?</div>
+              </div>
+              <div class="depth-content" data-level="push">
+                <div class="depth-what">Make this a habit at the story level. Before you close out a beat, run your full file through AI and ask what's still unreported. Use the output to build a forward-looking coverage list &mdash; one need per story, no overlap.</div>
+                <div class="depth-prompt-label">Try this prompt</div>
+                <div class="depth-prompt" onclick="copyDepthPrompt(this)">
+                  <span class="copy-hint">Click to copy</span>
+                  <span class="prompt-text">Here are the user needs definitions: [paste framework]. Here's everything I've collected on [topic]: [paste full file]. What angles haven't been reported yet? Map each one to a user need and flag what additional reporting it would require.</span>
+                </div>
+                <div class="quality-check"><strong>Check:</strong> Is the gap list realistic &mdash; or is AI identifying angles that don't have sources to support them yet? Treat it as a reporting agenda, not a finished pitch list.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- HACK 4: USER NEEDS SOCIAL CAPTION -->
+          <div class="hack-card" data-tags="repurpose,edit">
+            <div class="hack-header" onclick="toggleCard(this.closest('.hack-card'))">
+              <div class="hack-header-left">
+                <div class="hack-name">The User Needs Social Caption Writer</div>
+                <div class="hack-desc">Feed AI a published story and the user needs framework. Get back a caption written for the specific need the story serves &mdash; not just a summary.</div>
+                <div class="hack-tags">
+                  <span class="hack-tag">Repurpose</span>
+                  <span class="hack-tag">Edit</span>
+                </div>
+              </div>
+              <div class="hack-expand-hint">Expand</div>
+            </div>
+            <div class="hack-body">
+              <div class="depth-tabs-hint">Toggle between levels:</div>
+              <div class="depth-tabs">
+                <button class="depth-tab active" data-level="simple" onclick="switchTab(this)">Start Simple</button>
+                <button class="depth-tab" data-level="useful" onclick="switchTab(this)">Make It Useful</button>
+                <button class="depth-tab" data-level="push" onclick="switchTab(this)">Push It Further</button>
+              </div>
+              <div class="depth-content active" data-level="simple">
+                <div class="depth-what">Paste a story and the user needs framework. Let AI identify the need and write a caption in one shot.</div>
+                <div class="depth-prompt-label">Try this prompt</div>
+                <div class="depth-prompt" onclick="copyDepthPrompt(this)">
+                  <span class="copy-hint">Click to copy</span>
+                  <span class="prompt-text">Here are the user needs definitions: [paste framework]. Here's a published story: [paste story]. Identify which user need this serves, then write a LinkedIn caption that leads with what the reader gets from that need &mdash; not a summary of the story. 3&ndash;4 sentences, no hashtags.</span>
+                </div>
+                <div class="quality-check"><strong>Check:</strong> Does the caption match the need?</div>
+              </div>
+              <div class="depth-content" data-level="useful">
+                <div class="depth-what">If the need is wrong, override it and ask for a rewrite. That's the real skill &mdash; knowing when AI miscalls it and correcting it fast.</div>
+                <div class="depth-prompt-label">Try this prompt</div>
+                <div class="depth-prompt" onclick="copyDepthPrompt(this)">
+                  <span class="copy-hint">Click to copy</span>
+                  <span class="prompt-text">You tagged this as [wrong need]. It's actually [correct need]. Rewrite the caption for that need.</span>
+                </div>
+                <div class="quality-check"><strong>Check:</strong> Does the rewrite feel different &mdash; not just reworded?</div>
+              </div>
+              <div class="depth-content" data-level="push">
+                <div class="depth-what">Save the user needs definitions as a reusable prompt prefix so you're not pasting the framework every time.</div>
+                <div class="depth-prompt-label">Try this prompt</div>
+                <div class="depth-prompt" onclick="copyDepthPrompt(this)">
+                  <span class="copy-hint">Click to copy</span>
+                  <span class="prompt-text">Here are the user needs definitions: [paste framework]. Write one example LinkedIn caption for each need type, using a recent Ad Age story as the subject. Keep each to 3&ndash;4 sentences.</span>
+                </div>
+                <div class="quality-check"><strong>Check:</strong> Over time, is AI consistently miscalling certain needs? That's a signal about how the story is written &mdash; not just an AI problem. Flag it.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- HACK 5: EXPENSE WRANGLER -->
+          <div class="hack-card" data-tags="organize,clean-up">
+            <div class="hack-header" onclick="toggleCard(this.closest('.hack-card'))">
+              <div class="hack-header-left">
+                <div class="hack-name">The Expense Report Wrangler</div>
+                <div class="hack-desc">Dump your receipts and trip details into AI. Get back a formatted expense report ready to submit.</div>
+                <div class="hack-tags">
+                  <span class="hack-tag">Organize</span>
+                  <span class="hack-tag">Clean up</span>
+                </div>
+              </div>
+              <div class="hack-expand-hint">Expand</div>
+            </div>
+            <div class="hack-body">
+              <div class="depth-tabs-hint">Toggle between levels:</div>
+              <div class="depth-tabs">
+                <button class="depth-tab active" data-level="simple" onclick="switchTab(this)">Start Simple</button>
+                <button class="depth-tab" data-level="useful" onclick="switchTab(this)">Make It Useful</button>
+                <button class="depth-tab" data-level="push" onclick="switchTab(this)">Push It Further</button>
+              </div>
+              <div class="depth-content active" data-level="simple">
+                <div class="depth-what">Write down your expenses naturally and ask AI to format them as a clean table ready to paste into a spreadsheet.</div>
+                <div class="depth-prompt-label">Try this prompt</div>
+                <div class="depth-prompt" onclick="copyDepthPrompt(this)">
+                  <span class="copy-hint">Click to copy</span>
+                  <span class="prompt-text">Here are my expenses: [describe them naturally, e.g., "$45 Uber to airport on June 3, $12 lunch at terminal, $280 hotel, $35 dinner with source"]. Format as a table: Date, Description, Category, Amount.</span>
+                </div>
+                <div class="tool-note"><strong>Any tool works:</strong> Plain text in, formatted table out. Works on free tier.</div>
+                <div class="quality-check"><strong>Check:</strong> Are the categories right for your company's expense system? AI will guess &mdash; adjust if it guessed wrong.</div>
+              </div>
+              <div class="depth-content" data-level="useful">
+                <div class="depth-what">Add business justifications to every line item. The part that usually takes the longest, done in seconds.</div>
+                <div class="depth-prompt-label">Try this prompt</div>
+                <div class="depth-prompt" onclick="copyDepthPrompt(this)">
+                  <span class="copy-hint">Click to copy</span>
+                  <span class="prompt-text">Here are my expenses from [trip/event]: [paste details]. For each line item, write a one-sentence business justification. Format: Date, Vendor, Amount, Category, Business Purpose.</span>
+                </div>
+                <div class="tool-note"><strong>Receipt photos:</strong> If your tool supports image uploads, you can photograph receipts and ask it to extract the details directly.</div>
+                <div class="quality-check"><strong>Check:</strong> Are the justifications accurate and specific? Don't submit vague ones &mdash; "business meal" is less useful than "dinner with [Company] source."</div>
+              </div>
+              <div class="depth-content" data-level="push">
+                <div class="depth-what">Build a reusable expense template customized for your role and your company's categories. Use it to process every trip in under 5 minutes from now on.</div>
+                <div class="depth-prompt-label">Try this prompt</div>
+                <div class="depth-prompt" onclick="copyDepthPrompt(this)">
+                  <span class="copy-hint">Click to copy</span>
+                  <span class="prompt-text">My company expense categories are: [list your categories]. Here are typical items I expense: [list them]. Write me a reusable expense entry guide: which category each type of expense maps to, and a fill-in-the-blank template I can complete quickly after any trip.</span>
+                </div>
+                <div class="tool-note"><strong>Save it:</strong> Store this output as a note you can reference every time.</div>
+                <div class="quality-check"><strong>Check:</strong> Compare against your company's actual expense policy before using.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- HACK 6: BRIEFING BUILDER -->
+          <div class="hack-card" data-tags="prepare,analyze">
+            <div class="hack-header" onclick="toggleCard(this.closest('.hack-card'))">
+              <div class="hack-header-left">
+                <div class="hack-name">The Briefing Builder</div>
+                <div class="hack-desc">Give it a person, company, or topic. Get a briefing doc with background, recent coverage, and the key things to know before a meeting or call.</div>
+                <div class="hack-tags">
+                  <span class="hack-tag">Prepare</span>
+                  <span class="hack-tag">Analyze</span>
+                </div>
+              </div>
+              <div class="hack-expand-hint">Expand</div>
+            </div>
+            <div class="hack-body">
+              <div class="depth-tabs-hint">Toggle between levels:</div>
+              <div class="depth-tabs">
+                <button class="depth-tab active" data-level="simple" onclick="switchTab(this)">Start Simple</button>
+                <button class="depth-tab" data-level="useful" onclick="switchTab(this)">Make It Useful</button>
+                <button class="depth-tab" data-level="push" onclick="switchTab(this)">Push It Further</button>
+              </div>
+              <div class="depth-content active" data-level="simple">
+                <div class="depth-what">Before any meeting or call, ask AI for a one-page briefing on whoever you're meeting.</div>
+                <div class="depth-prompt-label">Try this prompt</div>
+                <div class="depth-prompt" onclick="copyDepthPrompt(this)">
+                  <span class="copy-hint">Click to copy</span>
+                  <span class="prompt-text">I'm meeting with [name], [title] at [company] about [topic]. Give me a briefing: their background, recent news about them or their company, what they probably care about right now, and one or two things I should know before this call.</span>
+                </div>
+                <div class="tool-note"><strong>More context = better output:</strong> The more you say about what the meeting is for and what you want from it, the sharper the briefing.</div>
+                <div class="quality-check"><strong>Check:</strong> Verify any specific facts &mdash; AI can hallucinate titles, recent quotes, or company details. A 30-second search is worth it.</div>
+              </div>
+              <div class="depth-content" data-level="useful">
+                <div class="depth-what">Go beyond background &mdash; prep with the tough questions you're likely to face plus the smart ones you should be asking.</div>
+                <div class="depth-prompt-label">Try this prompt</div>
+                <div class="depth-prompt" onclick="copyDepthPrompt(this)">
+                  <span class="copy-hint">Click to copy</span>
+                  <span class="prompt-text">I'm meeting [person/company] about [topic]. What are the three most challenging questions they might ask me, and how should I respond? Also: what are three smart questions I should ask that would actually advance the conversation?</span>
+                </div>
+                <div class="quality-check"><strong>Check:</strong> Do the tough questions feel right for this specific situation? If they're generic, add more context about the dynamics at play.</div>
+              </div>
+              <div class="depth-content" data-level="push">
+                <div class="depth-what">Build a full meeting prep kit: briefing + agenda + a one-page pre-read you could send the other party in advance.</div>
+                <div class="depth-prompt-label">Try this prompt</div>
+                <div class="depth-prompt" onclick="copyDepthPrompt(this)">
+                  <span class="copy-hint">Click to copy</span>
+                  <span class="prompt-text">I'm meeting [person] from [company] about [topic]. Give me: (1) a 2-paragraph briefing on them and their company, (2) the three things I most need to accomplish in this meeting, (3) a one-page pre-read I could send them in advance &mdash; professional tone, no puff.</span>
+                </div>
+                <div class="quality-check"><strong>Check:</strong> Does the pre-read accurately represent your position? Would you be comfortable if they forwarded it to someone else?</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- HACK 7: DATA SPOTTER -->
+          <div class="hack-card" data-tags="analyze,summarize">
+            <div class="hack-header" onclick="toggleCard(this.closest('.hack-card'))">
+              <div class="hack-header-left">
+                <div class="hack-name">The Data Spotter</div>
+                <div class="hack-desc">Drop in a spreadsheet or dataset. AI finds what matters: trends, outliers, comparisons, and anomalies you'd otherwise miss.</div>
+                <div class="hack-tags">
+                  <span class="hack-tag">Analyze</span>
+                  <span class="hack-tag">Summarize</span>
+                </div>
+              </div>
+              <div class="hack-expand-hint">Expand</div>
+            </div>
+            <div class="hack-body">
+              <div class="depth-tabs-hint">Toggle between levels:</div>
+              <div class="depth-tabs">
+                <button class="depth-tab active" data-level="simple" onclick="switchTab(this)">Start Simple</button>
+                <button class="depth-tab" data-level="useful" onclick="switchTab(this)">Make It Useful</button>
+                <button class="depth-tab" data-level="push" onclick="switchTab(this)">Push It Further</button>
+              </div>
+              <div class="depth-content active" data-level="simple">
+                <div class="depth-what">Copy 10&ndash;20 rows from a spreadsheet, paste it in, and ask AI what stands out. Useful as a first pass before you dig in yourself.</div>
+                <div class="depth-prompt-label">Try this prompt</div>
+                <div class="depth-prompt" onclick="copyDepthPrompt(this)">
+                  <span class="copy-hint">Click to copy</span>
+                  <span class="prompt-text">Here's data I'm looking at: [paste the data]. Tell me what's interesting. What trends do you see? What's unusual? What would you look at first if you were writing a story about this?</span>
+                </div>
+                <div class="tool-note"><strong>Free tier:</strong> Paste smaller tables (10&ndash;20 rows). Paid tools with data analysis features can handle uploaded CSVs directly.</div>
+                <div class="quality-check"><strong>Check:</strong> Do the observations match what you see? Anything it flagged as interesting that looks wrong? Anything obvious it missed?</div>
+              </div>
+              <div class="depth-content" data-level="useful">
+                <div class="depth-what">Ask AI to write the data story &mdash; the headline finding, supporting stats, and the "so what" for a marketing and advertising audience.</div>
+                <div class="depth-prompt-label">Try this prompt</div>
+                <div class="depth-prompt" onclick="copyDepthPrompt(this)">
+                  <span class="copy-hint">Click to copy</span>
+                  <span class="prompt-text">Here's data from [source/report]: [paste data or key stats]. Write a data brief for a marketing and advertising audience: (1) the headline finding in one sentence, (2) three supporting data points that make that story compelling, (3) the "so what" &mdash; why does this matter for brand advertisers or agencies?</span>
+                </div>
+                <div class="tool-note"><strong>Large datasets:</strong> Paste just the summary statistics and totals &mdash; you don't need to paste every row.</div>
+                <div class="quality-check"><strong>Check:</strong> Are the percentages and figures accurate? Check the math before publishing. AI can miscalculate when summarizing numbers.</div>
+              </div>
+              <div class="depth-content" data-level="push">
+                <div class="depth-what">Use AI to find the story hiding in data you haven't fully explored yet &mdash; before you start running queries, ask it what questions are worth asking.</div>
+                <div class="depth-prompt-label">Try this prompt</div>
+                <div class="depth-prompt" onclick="copyDepthPrompt(this)">
+                  <span class="copy-hint">Click to copy</span>
+                  <span class="prompt-text">I have data on [topic]: [describe what you have &mdash; columns, time range, what it tracks]. I'm trying to find a story angle. What are the five most interesting questions I could answer with this data? Which would be most compelling for a marketing or advertising audience?</span>
+                </div>
+                <div class="tool-note"><strong>Works before you even have the data:</strong> Describe the dataset in words &mdash; AI can suggest angles before you start digging.</div>
+                <div class="quality-check"><strong>Check:</strong> Of the angles it suggests, which do you actually have the data to support? Start there, not with the most ambitious one.</div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /.hack-grid -->
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============================================ -->
+  <!-- TAB: SHARE A HACK -->
+  <!-- ============================================ -->
+  <div class="tab-panel" id="tab-share">
+
+    <section id="receipt">
+      <div class="fade-up">
+        <div class="section-header">
+          <div class="section-number">04</div>
+          <h2>The FridAI Receipt</h2>
+        </div>
+        <div class="section-subtitle">Fill it out, copy it, drop it in aa-ai-hacks.</div>
+        <p>When you find something that saves time or makes your work better, write it up as a receipt. Receipts are how the team learns from each other. They don't need to be long or polished, just specific enough that someone else could try what you tried.</p>
+
+        <div class="sub-label">Build your receipt</div>
+
+        <div class="receipt-form" id="receipt-form">
+          <label>Your name</label>
+          <input type="text" id="r-name" placeholder="e.g., Jeanine Poggi">
+
+          <label>Bottom line <span class="required">*</span> <span class="hint">One sentence: what did this do for you?</span></label>
+          <input type="text" id="r-bottomline" placeholder="e.g., Cut my Friday editing queue from 3 hours to 30 minutes">
+
+          <label>Task I wanted to improve or begin</label>
+          <textarea id="r-task" placeholder="What were you working on, or wanted to start but couldn't?"></textarea>
+
+          <label>How I used AI</label>
+          <textarea id="r-how" placeholder="What did you ask the tool to do?"></textarea>
+
+          <div class="field-row">
+            <div>
+              <label>Before</label>
+              <textarea id="r-before" placeholder="How did this work before AI?"></textarea>
+            </div>
+            <div>
+              <label>After</label>
+              <textarea id="r-after" placeholder="How does it work now?"></textarea>
+            </div>
+          </div>
+
+          <label>Estimated time saved per week</label>
+          <input type="text" id="r-saved" placeholder="e.g., ~2-3 hours">
+
+          <label>Quality guardrails</label>
+          <textarea id="r-guardrails" placeholder="Where did you still need human judgment?"></textarea>
+
+          <label>Could someone else use this?</label>
+          <input type="text" id="r-reusable" placeholder="e.g., Yes &mdash; works for any editor with a Friday story queue">
+
+          <label>The prompt or workflow <span class="hint">Paste the actual words you used</span></label>
+          <textarea id="r-prompt" placeholder="Paste your prompt or describe the workflow steps"></textarea>
+
+          <label>Any other tips</label>
+          <textarea id="r-tips" placeholder="Anything else worth knowing?"></textarea>
+        </div>
+
+        <div class="receipt-btn-row">
+          <button class="receipt-btn primary" onclick="generateReceipt()">Generate aa-ai-hacks receipt</button>
+          <button class="receipt-btn secondary" onclick="clearReceipt()">Clear</button>
+          <button class="receipt-btn secondary" onclick="loadExample()">Load example</button>
+        </div>
+
+        <div class="receipt-output" id="receipt-output">
+          <span class="copy-hint" onclick="copyReceipt()">Click to copy</span>
+          <pre id="receipt-text"></pre>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  </div>
+
+</div>
+
+<!-- Receipt success modal (outside container so position:fixed works cleanly) -->
+<div class="modal-overlay" id="receipt-modal" onclick="closeModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <h3>Receipt copied!</h3>
+    <p>Your receipt has been copied to your clipboard. Now open Slack, add it to a canvas and drop that into the channel with a quick sentence on what you did.</p>
+    <div class="modal-steps">
+      <p><strong>1.</strong> Open the <strong>#aa-ai-hacks</strong> channel in Slack</p>
+      <p><strong>2.</strong> Click the <strong>+</strong> button next to the message box</p>
+      <p><strong>3.</strong> Select <strong>Create a canvas</strong></p>
+      <p><strong>4.</strong> Give it a title (e.g., "FridAI Receipt: Friday Pre-Clear")</p>
+      <p><strong>5.</strong> Paste your receipt into the body (Ctrl+V / Cmd+V)</p>
+      <p><strong>6.</strong> Click <strong>Share</strong> in the top right</p>
+      <p><strong>7.</strong> Back in the channel, write a quick sentence about what you tried and post the canvas with it</p>
+    </div>
+    <button class="modal-close" onclick="closeModal()">Got it</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Summer FridAI Challenge &middot; Ad Age Editorial &middot; May &ndash; August 2026</p>
+</footer>
+
+<script>
+  // ---- Tab system ----
+  function showTab(tabName) {
+    // Hide all panels
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    // Deactivate all page-tab buttons
+    document.querySelectorAll('.page-tab').forEach(t => t.classList.remove('active'));
+    // Deactivate all nav links
+    document.querySelectorAll('nav .links a').forEach(a => a.classList.remove('active-nav'));
+
+    // Show selected panel
+    var panel = document.getElementById('tab-' + tabName);
+    if (panel) panel.classList.add('active');
+
+    // Activate matching page-tab button
+    var tabBtn = document.querySelector('.page-tab[data-tab="' + tabName + '"]');
+    if (tabBtn) tabBtn.classList.add('active');
+
+    // Activate matching nav link
+    document.querySelectorAll('nav .links a').forEach(function(a) {
+      if (a.getAttribute('onclick') && a.getAttribute('onclick').indexOf("'" + tabName + "'") !== -1 && a.getAttribute('onclick').indexOf('setTimeout') === -1) {
+        a.classList.add('active-nav');
+      }
+    });
+
+    // Re-observe fade-ups inside newly active panel
+    panel && panel.querySelectorAll('.fade-up').forEach(function(el) {
+      observer.observe(el);
+    });
+
+    // Scroll to top of content area
+    var tabs = document.getElementById('page-tabs');
+    if (tabs) {
+      tabs.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  // ---- Scroll animations ----
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.fade-up').forEach(function(el) { observer.observe(el); });
+
+  // ---- Step accordion ----
+  function toggleStep(header) {
+    var card = header.closest('.step-card');
+    card.classList.toggle('open');
+  }
+
+  // ---- Task router ----
+  document.querySelectorAll('.task-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.task-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('.hack-card.open').forEach(function(c) { c.classList.remove('open'); });
+      var filter = btn.dataset.filter;
+      document.querySelectorAll('.hack-card').forEach(function(card) {
+        if (filter === 'all') {
+          card.classList.remove('filtered-out', 'highlighted');
+        } else {
+          var tags = card.dataset.tags.split(',');
+          if (tags.includes(filter)) {
+            card.classList.remove('filtered-out');
+            card.classList.add('highlighted');
+          } else {
+            card.classList.add('filtered-out');
+            card.classList.remove('highlighted');
+          }
+        }
+      });
+    });
+  });
+
+  // ---- Hack card expand/collapse ----
+  function toggleCard(card) {
+    var wasOpen = card.classList.contains('open');
+    document.querySelectorAll('.hack-card.open').forEach(function(c) { c.classList.remove('open'); });
+    if (!wasOpen) {
+      card.classList.add('open');
+      setTimeout(function() {
+        var rect = card.getBoundingClientRect();
+        if (rect.top < 60) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 50);
+    }
+  }
+
+  // ---- Depth tab switching ----
+  function switchTab(tab) {
+    var body = tab.closest('.hack-body');
+    body.querySelectorAll('.depth-tab').forEach(function(t) { t.classList.remove('active'); });
+    body.querySelectorAll('.depth-content').forEach(function(c) { c.classList.remove('active'); });
+    tab.classList.add('active');
+    var content = body.querySelector('.depth-content[data-level="' + tab.dataset.level + '"]');
+    if (content) content.classList.add('active');
+  }
+
+  // ---- Copy prompt ----
+  function copyPrompt(el) {
+    var text = el.querySelector('.prompt-text');
+    if (!text) return;
+    navigator.clipboard.writeText(text.textContent.trim()).then(function() {
+      var hint = el.querySelector('.copy-hint');
+      if (hint) {
+        var orig = hint.textContent;
+        hint.textContent = 'Copied!';
+        setTimeout(function() { hint.textContent = orig; }, 1600);
+      }
+    });
+  }
+
+  function copyDepthPrompt(el) {
+    var text = el.querySelector('.prompt-text');
+    if (!text) return;
+    navigator.clipboard.writeText(text.textContent.trim()).then(function() {
+      var hint = el.querySelector('.copy-hint');
+      if (hint) {
+        var orig = hint.textContent;
+        hint.textContent = 'Copied!';
+        setTimeout(function() { hint.textContent = orig; }, 1600);
+      }
+    });
+  }
+
+  // ---- Receipt: Generate ----
+  function generateReceipt() {
+    var name = document.getElementById('r-name').value.trim();
+    var bottomline = document.getElementById('r-bottomline').value.trim();
+    var task = document.getElementById('r-task').value.trim();
+    var how = document.getElementById('r-how').value.trim();
+    var before = document.getElementById('r-before').value.trim();
+    var after = document.getElementById('r-after').value.trim();
+    var saved = document.getElementById('r-saved').value.trim();
+    var guardrails = document.getElementById('r-guardrails').value.trim();
+    var reusable = document.getElementById('r-reusable').value.trim();
+    var prompt = document.getElementById('r-prompt').value.trim();
+    var tips = document.getElementById('r-tips').value.trim();
+
+    if (!name && !task) return;
+
+    var dash = '—';
+    var output = '*FridAI Receipt ' + dash + ' ' + name + '*\n\n';
+    if (bottomline) output += '*Bottom line:* ' + bottomline + '\n\n';
+    output += '*Task I wanted to improve or begin:*\n' + task + '\n\n';
+    output += '*How I used AI:*\n' + how + '\n\n';
+    output += '*Before:* ' + before + '\n';
+    output += '*After:* ' + after + '\n\n';
+    output += '*Estimated time saved (per week):* ' + saved + '\n\n';
+    output += '*Quality guardrails:*\n' + guardrails + '\n\n';
+    output += '*Could someone else use this?* ' + reusable + '\n\n';
+    output += '*The prompt / workflow:*\n```' + prompt + '```';
+    if (tips) output += '\n\n*Other tips:*\n' + tips;
+
+    document.getElementById('receipt-text').textContent = output;
+    document.getElementById('receipt-output').classList.add('visible');
+
+    // Auto-copy to clipboard and show modal
+    try {
+      navigator.clipboard.writeText(output).then(function() {
+        document.getElementById('receipt-modal').classList.add('visible');
+      }).catch(function() {
+        // Clipboard failed (local file), show modal anyway
+        document.getElementById('receipt-modal').classList.add('visible');
+      });
+    } catch(err) {
+      // Clipboard API not available, show modal anyway
+      document.getElementById('receipt-modal').classList.add('visible');
+    }
+
+    setTimeout(function() {
+      document.getElementById('receipt-output').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 50);
+  }
+
+  function closeModal(e) {
+    // Close when clicking overlay background or the Got It button (no event)
+    if (!e || !e.target || e.target === document.getElementById('receipt-modal')) {
+      document.getElementById('receipt-modal').classList.remove('visible');
+    }
+  }
+
+  // ---- Receipt: Clear ----
+  function clearReceipt() {
+    ['r-name','r-bottomline','r-task','r-how','r-before','r-after','r-saved','r-guardrails','r-reusable','r-prompt','r-tips'].forEach(function(id) {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('receipt-output').classList.remove('visible');
+  }
+
+  // ---- Receipt: Load example ----
+  function loadExample() {
+    document.getElementById("r-name").value = "Jeanine Poggi";
+    document.getElementById("r-bottomline").value = "Cut my Friday editing queue from 3 hours to 30 minutes.";
+    document.getElementById("r-task").value = "Friday editing bottleneck &mdash; outstanding stories pile up with issues that could've been caught earlier in the week.";
+    document.getElementById("r-how").value = "Every Friday morning, I paste the week's outstanding stories into Claude and ask it to flag potential issues: missing sources, thin sections, AP style inconsistencies, headlines that don't match the lede.";
+    document.getElementById("r-before").value = "Most of Friday spent on mechanics &mdash; catching things that should've been caught earlier.";
+    document.getElementById("r-after").value = "AI does a first pass on mechanics. What used to take most of Friday now takes about 30 minutes.";
+    document.getElementById("r-saved").value = "~2-3 hours";
+    document.getElementById("r-guardrails").value = "AI flags, I decide. Every flag gets a human check. It catches inconsistencies well but can't judge news value, source quality, or whether a lede actually works.";
+    document.getElementById("r-reusable").value = "Yes &mdash; works for any editor with a Friday story queue";
+    document.getElementById("r-prompt").value = "Here are this week's outstanding stories. For each one, flag: missing or unnamed sources, thin sections that need more reporting, AP style issues, and any headline that doesn't match the lede. Don't rewrite anything &mdash; just flag.";
+  }
+
+  // ---- Receipt: Copy output ----
+  function copyReceipt() {
+    var text = document.getElementById('receipt-text');
+    if (!text) return;
+    navigator.clipboard.writeText(text.textContent).then(function() {
+      var hint = document.querySelector('#receipt-output .copy-hint');
+      if (hint) {
+        var orig = hint.textContent;
+        hint.textContent = 'Copied!';
+        setTimeout(function() { hint.textContent = orig; }, 1600);
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              
